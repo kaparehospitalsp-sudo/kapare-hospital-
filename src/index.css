@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 210 40% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 40% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 40% 11%;
+
+    --primary: 201 82% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 174 58% 32%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 95%;
+    --muted-foreground: 210 18% 34%;
+
+    --accent: 152 52% 32%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 201 80% 36%;
+
+    --radius: 0.75rem;
+
+    --hero-gradient: linear-gradient(135deg, hsl(201 82% 30%) 0%, hsl(174 58% 32%) 100%);
+    --cta-gradient: linear-gradient(135deg, hsl(201 82% 30%) 0%, hsl(201 82% 24%) 100%);
+    --card-shadow: 0 4px 24px -4px hsl(201 82% 30% / 0.08);
+    --card-shadow-hover: 0 12px 32px -4px hsl(201 82% 30% / 0.15);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 py-16 md:px-8 md:py-24 lg:px-16;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-foreground mb-3;
+  }
+
+  .section-subtitle {
+    @apply text-muted-foreground text-base md:text-lg max-w-2xl mx-auto;
+  }
+
+  .card-premium {
+    @apply bg-card rounded-2xl p-6 md:p-8 transition-all duration-300;
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-premium:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .gradient-primary {
+    background: var(--hero-gradient);
+  }
+
+  .gradient-cta {
+    background: var(--cta-gradient);
+  }
+
+  .floating-btn {
+    @apply fixed z-50 flex items-center justify-center rounded-full shadow-lg transition-all duration-300 hover:scale-110;
+    width: 56px;
+    height: 56px;
+  }
+
+  .testimonial-swiper-pagination .swiper-pagination-bullet {
+    @apply m-0 h-2.5 w-2.5 bg-border opacity-100 transition-all duration-300;
+  }
+
+  .testimonial-swiper-pagination .swiper-pagination-bullet-active {
+    @apply w-7 rounded-full bg-primary;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
