@@ -4,12 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Calendar, ArrowRight, CheckCircle } from "lucide-react";
 import { services } from "@/data/services";
-import heroImg from "@/assets/hero-hospital.jpg";
+import breadcrubImg from "@/assets/all-breadcrub.png";
 
 const Services = () => (
   <Layout>
     <section className="relative h-64 md:h-80 overflow-hidden">
-      <img src={heroImg} alt="Our Services" className="w-full h-full object-cover" />
+      <img src={breadcrubImg} alt="Our Services" className="w-full h-full object-cover" />
       <div className="absolute inset-0 bg-foreground/60 flex items-center justify-center">
         <AnimatedSection className="text-center">
           <h1 className="text-4xl md:text-5xl font-display font-bold text-primary-foreground">Our Services</h1>

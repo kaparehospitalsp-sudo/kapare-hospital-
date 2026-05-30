@@ -3,7 +3,7 @@ import AnimatedSection from "@/components/AnimatedSection";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Heart, Shield, Star, Users, Eye, Calendar, Target, Compass } from "lucide-react";
-import heroImg from "@/assets/hero-hospital.jpg";
+import breadcrubImg from "@/assets/all-breadcrub.png";
 import doctorDeepak from "@/assets/deepak.png";
 import doctorPrashant from "@/assets/prashant.png";
 import doctorSaylee from "@/assets/saylee.png";
@@ -60,7 +60,7 @@ const About = () => (
   <Layout>
     {/* Hero Banner */}
     <section className="relative h-64 md:h-80 overflow-hidden">
-      <img src={heroImg} alt="Kapare Hospital" className="w-full h-full object-cover" />
+      <img src={breadcrubImg} alt="Kapare Hospital" className="w-full h-full object-cover" />
       <div className="absolute inset-0 bg-foreground/60 flex items-center justify-center">
         <AnimatedSection className="text-center">
           <h1 className="text-4xl md:text-5xl font-display font-bold text-primary-foreground">About Us</h1>

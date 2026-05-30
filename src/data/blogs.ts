@@ -1,9 +1,9 @@
-import emergencyTraumaCare from "@/assets/blog-emergency-trauma-care.jpg";
-import boneFractures from "@/assets/blog-bone-fractures.jpg";
-import childVaccination from "@/assets/blog-child-vaccination.jpg";
-import womensHealth from "@/assets/blog-womens-health.jpg";
+import emergencyTraumaCare from "@/assets/blog-emergency-trauma-care-new.png";
+import boneFractures from "@/assets/blog-bone-fractures-new.png";
+import childVaccination from "@/assets/blog-child-vaccination-new.png";
+import womensHealth from "@/assets/blog-womens-health-new.png";
 import skinCare from "@/assets/blog-skin-care.jpg";
-import rightHospitalPune from "@/assets/blog-right-hospital-pune.jpg";
+import rightHospitalPune from "@/assets/blog-right-hospital-pune-new.png";
 
 export type BlogPost = {
   slug: string;

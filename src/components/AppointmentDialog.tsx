@@ -1,10 +1,8 @@
-import { FormEvent, ReactNode } from "react";
+import { ReactNode } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { services } from "@/data/services";
 import appointmentImg from "@/assets/gallery-consultation.jpg";
-
-const hospitalEmail = "kaparehospital.sp@gmail.com";
 
 type AppointmentDialogProps = {
   children: ReactNode;
@@ -12,33 +10,6 @@ type AppointmentDialogProps = {
 };
 
 const AppointmentDialog = ({ children, onOpen }: AppointmentDialogProps) => {
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name") || "");
-    const email = String(formData.get("email") || "");
-    const phone = String(formData.get("phone") || "");
-    const treatment = String(formData.get("treatment") || "");
-    const date = String(formData.get("date") || "");
-    const message = String(formData.get("message") || "");
-
-    const subject = `Appointment Request - ${treatment || "Kapare Hospital"}`;
-    const body = [
-      "New appointment request from Kapare Hospital website:",
-      "",
-      `Full Name: ${name}`,
-      `Email: ${email}`,
-      `Phone Number: ${phone}`,
-      `Selected Treatment: ${treatment}`,
-      `Preferred Date: ${date || "Not provided"}`,
-      "",
-      "Message:",
-      message || "Not provided",
-    ].join("\n");
-
-    window.location.href = `mailto:${hospitalEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
-
   return (
     <Dialog>
       <DialogTrigger asChild onClick={onOpen}>
@@ -57,7 +28,11 @@ const AppointmentDialog = ({ children, onOpen }: AppointmentDialogProps) => {
               Fill the form and send your appointment request to Kapare Hospital.
             </p>
 
-            <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+            <form className="mt-6 space-y-4" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="dee5297f-7e81-4481-8fa5-a2e99670bdf1" />
+              <input type="hidden" name="subject" value="Appointment Request - Kapare Hospital" />
+              <input type="hidden" name="from_name" value="Kapare Hospital Website" />
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
               <div>
                 <label htmlFor="appointment-name" className="text-sm font-medium text-foreground">
                   Full Name*

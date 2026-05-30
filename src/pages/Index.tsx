@@ -13,16 +13,17 @@ import { services } from "@/data/services";
 import { featuredBlogs } from "@/data/blogs";
 import heroImg from "@/assets/hero-hospital.jpg";
 import heroSlide from "@/assets/slide.png";
-import breadcrubImg from "@/assets/breadcrub.png";
+import breadcrubImg from "@/assets/all-breadcrub.png";
 import aboutOne from "@/assets/about-1.JPG";
 import aboutTwo from "@/assets/about-2.JPG";
 import aboutThree from "@/assets/about-3.JPG";
 import aboutFour from "@/assets/about-4.JPG";
-import galleryConsultation from "@/assets/gallery-consultation.jpg";
-import galleryReception from "@/assets/gallery-reception.jpg";
-import galleryOt from "@/assets/gallery-ot.jpg";
-import galleryPatientCare from "@/assets/gallery-patient-care.jpg";
-import galleryDiagnostic from "@/assets/gallery-diagnostic.jpg";
+import galleryOperationTheatre from "@/assets/gallery-operation-theatre.jpg";
+import galleryReceptionWaitingArea from "@/assets/gallery-reception-waiting-area.jpg";
+import galleryPatientWard from "@/assets/gallery-patient-ward.jpg";
+import galleryDeluxeRoom from "@/assets/gallery-deluxe-room.jpg";
+import galleryHospitalExterior from "@/assets/gallery-hospital-exterior-new.jpg";
+import galleryDoctorCabin from "@/assets/gallery-doctor-cabin.jpg";
 
 const whyChoose = [
   { icon: Users, title: "Experienced Medical Team", desc: "Our team of seasoned doctors brings years of specialized medical expertise." },
@@ -34,12 +35,12 @@ const whyChoose = [
 ];
 
 const galleryImages = [
-  { src: heroImg, label: "Hospital Exterior" },
-  { src: galleryConsultation, label: "Consultation Room" },
-  { src: galleryOt, label: "Operation Theatre" },
-  { src: galleryPatientCare, label: "Patient Care" },
-  { src: galleryDiagnostic, label: "Diagnostic Area" },
-  { src: galleryReception, label: "Reception" },
+  { src: galleryHospitalExterior, label: "Hospital Exterior" },
+  { src: galleryReceptionWaitingArea, label: "Reception and Waiting Area" },
+  { src: galleryDoctorCabin, label: "Doctor Consultation Cabin" },
+  { src: galleryOperationTheatre, label: "Operation Theatre" },
+  { src: galleryPatientWard, label: "Patient Ward" },
+  { src: galleryDeluxeRoom, label: "Deluxe Patient Room" },
 ];
 
 const faqs = [
@@ -349,14 +350,18 @@ const Index = () => {
           </AnimatedSection>
           <div className="grid lg:grid-cols-5 gap-8">
             <AnimatedSection className="lg:col-span-3">
-              <form className="card-premium space-y-4" onSubmit={(e) => { e.preventDefault(); alert("Thank you! We will contact you shortly."); }}>
+              <form className="card-premium space-y-4" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="dee5297f-7e81-4481-8fa5-a2e99670bdf1" />
+                <input type="hidden" name="subject" value="Home Appointment Form - Kapare Hospital" />
+                <input type="hidden" name="from_name" value="Kapare Hospital Website" />
+                <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <input type="text" placeholder="Full Name" required maxLength={100} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  <input type="tel" placeholder="Phone Number" required maxLength={15} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                  <input name="name" type="text" placeholder="Full Name" required maxLength={100} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                  <input name="phone" type="tel" placeholder="Phone Number" required maxLength={15} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <input type="email" placeholder="Email" maxLength={255} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  <select className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30">
+                  <input name="email" type="email" placeholder="Email" maxLength={255} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                  <select name="department" className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30">
                     <option value="">Select Department</option>
                     <option>Paediatrics</option>
                     <option>Orthopaedics</option>
@@ -366,8 +371,8 @@ const Index = () => {
                   </select>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <input type="date" className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                  <textarea placeholder="Message (optional)" rows={1} maxLength={1000} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" />
+                  <input name="preferred_date" type="date" className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                  <textarea name="message" placeholder="Message (optional)" rows={1} maxLength={1000} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" />
                 </div>
                 <Button type="submit" size="lg" className="w-full gradient-primary border-0 text-primary-foreground rounded-xl gap-2">
                   <Calendar size={18} /> Request Appointment

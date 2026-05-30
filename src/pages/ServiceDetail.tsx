@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { services } from "@/data/services";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, Calendar, CheckCircle, Clock, MapPin, Phone } from "lucide-react";
+import breadcrubImg from "@/assets/all-breadcrub.png";
 
 const ServiceDetail = () => {
   const { slug } = useParams();
@@ -31,32 +32,16 @@ const ServiceDetail = () => {
 
   return (
     <Layout>
-      <section className="relative min-h-[560px] md:min-h-[680px] overflow-hidden">
-        <img src={service.image} alt={service.imageAlt} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-foreground/70" />
-        <div className="relative container section-padding py-20 md:py-28">
-          <AnimatedSection className="max-w-3xl">
-            <span className="inline-flex rounded-full bg-primary-foreground/10 px-4 py-1.5 text-sm font-semibold text-primary-foreground backdrop-blur-sm">
-              {service.category}
-            </span>
-            <h1 className="mt-5 text-4xl md:text-6xl font-display font-bold text-primary-foreground leading-tight">
+      <section className="relative h-64 md:h-80 overflow-hidden">
+        <img src={breadcrubImg} alt={`${service.title} at Kapare Hospital`} className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-foreground/60 flex items-center justify-center px-4">
+          <AnimatedSection className="text-center max-w-4xl">
+            <h1 className="text-3xl md:text-5xl font-display font-bold text-primary-foreground leading-tight">
               {service.title} at Kapare Hospital
             </h1>
-            <p className="mt-5 text-primary-foreground/85 text-base md:text-lg leading-relaxed max-w-2xl">
-              {service.desc} Accessible care for patients from Perne Phata, Shikrapur, Wagholi, Lonikand, Koregaon Bhima and nearby areas.
+            <p className="text-primary-foreground/90 mt-2">
+              Home / Services / {service.title}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/contact">
-                <Button size="lg" className="gradient-primary border-0 text-primary-foreground rounded-xl gap-2">
-                  <Calendar size={18} /> Book Appointment
-                </Button>
-              </Link>
-              <a href="tel:+917709986763">
-                <Button size="lg" variant="outline" className="border-primary-foreground/40 bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground hover:text-primary rounded-xl gap-2">
-                  <Phone size={18} /> Call Now
-                </Button>
-              </a>
-            </div>
           </AnimatedSection>
         </div>
       </section>

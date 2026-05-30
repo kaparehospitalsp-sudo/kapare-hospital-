@@ -1,5 +1,6 @@
-import { Phone, MessageCircle, ArrowUp } from "lucide-react";
+import { Phone, ArrowUp } from "lucide-react";
 import { useState, useEffect } from "react";
+import whatsappIcon from "@/assets/whatsapp-icon.svg";
 
 const FloatingButtons = () => {
   const [showScroll, setShowScroll] = useState(false);
@@ -21,7 +22,7 @@ const FloatingButtons = () => {
         style={{ background: "#25D366" }}
         aria-label="WhatsApp"
       >
-        <MessageCircle size={26} className="text-primary-foreground" />
+        <img src={whatsappIcon} alt="" aria-hidden="true" className="h-11 w-11" />
       </a>
 
       {/* Call */}

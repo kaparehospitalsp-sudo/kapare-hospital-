@@ -2,8 +2,9 @@ import Layout from "@/components/layout/Layout";
 import AnimatedSection from "@/components/AnimatedSection";
 import { Button } from "@/components/ui/button";
 import { blogs } from "@/data/blogs";
-import { ArrowLeft, ArrowRight, Calendar, Clock, Phone } from "lucide-react";
+import { ArrowRight, Clock, Phone } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
+import breadcrubImg from "@/assets/all-breadcrub.png";
 
 const BlogDetail = () => {
   const { slug } = useParams();
@@ -35,24 +36,15 @@ const BlogDetail = () => {
 
   return (
     <Layout>
-      <section className="relative min-h-[520px] overflow-hidden">
-        <img src={post.image} alt={post.imageAlt} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-foreground/70" />
-        <div className="relative container section-padding py-20 md:py-28">
-          <AnimatedSection className="max-w-3xl">
-            <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-medium text-primary-foreground/85 transition-colors hover:text-primary-foreground">
-              <ArrowLeft size={16} /> Back to Blog
-            </Link>
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-primary-foreground/85">
-              <span className="rounded-full bg-primary-foreground/10 px-3 py-1 font-semibold backdrop-blur-sm">{post.category}</span>
-              <span className="inline-flex items-center gap-1.5"><Calendar size={15} /> {post.date}</span>
-              <span className="inline-flex items-center gap-1.5"><Clock size={15} /> {post.readTime}</span>
-            </div>
-            <h1 className="mt-5 text-4xl font-display font-bold leading-tight text-primary-foreground md:text-6xl">
+      <section className="relative h-64 md:h-80 overflow-hidden">
+        <img src={breadcrubImg} alt={post.title} className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-foreground/60 flex items-center justify-center px-4">
+          <AnimatedSection className="text-center max-w-4xl">
+            <h1 className="text-3xl md:text-5xl font-display font-bold leading-tight text-primary-foreground">
               {post.title}
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground/85 md:text-lg">
-              {post.excerpt}
+            <p className="text-primary-foreground/90 mt-2">
+              Home / Blog / {post.title}
             </p>
           </AnimatedSection>
         </div>
@@ -62,6 +54,13 @@ const BlogDetail = () => {
         <div className="container grid gap-10 lg:grid-cols-[1fr_340px]">
           <AnimatedSection>
             <article className="rounded-2xl bg-card p-6 shadow-sm md:p-10">
+              <img
+                src={post.image}
+                alt={post.imageAlt}
+                width={1200}
+                height={720}
+                className="mb-8 h-auto w-full rounded-xl object-cover aspect-[5/3]"
+              />
               <p className="text-lg leading-8 text-muted-foreground">{post.content.intro}</p>
 
               <div className="mt-10 space-y-9">

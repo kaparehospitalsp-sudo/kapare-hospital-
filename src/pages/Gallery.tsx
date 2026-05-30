@@ -1,22 +1,29 @@
 import Layout from "@/components/layout/Layout";
 import AnimatedSection from "@/components/AnimatedSection";
 import { useState } from "react";
-import heroImg from "@/assets/hero-hospital.jpg";
-import galleryConsultation from "@/assets/gallery-consultation.jpg";
-import galleryReception from "@/assets/gallery-reception.jpg";
-import galleryOt from "@/assets/gallery-ot.jpg";
-import galleryPatientCare from "@/assets/gallery-patient-care.jpg";
-import galleryDiagnostic from "@/assets/gallery-diagnostic.jpg";
+import breadcrubImg from "@/assets/all-breadcrub.png";
+import galleryOperationTheatre from "@/assets/gallery-operation-theatre.jpg";
+import galleryLabourRoomEntry from "@/assets/gallery-labour-room-entry.jpg";
+import galleryReceptionWaitingArea from "@/assets/gallery-reception-waiting-area.jpg";
+import galleryGeneralWardEntry from "@/assets/gallery-general-ward-entry.jpg";
+import galleryPatientWard from "@/assets/gallery-patient-ward.jpg";
+import galleryDeluxeRoom from "@/assets/gallery-deluxe-room.jpg";
+import galleryOperationTheatreEntrance from "@/assets/gallery-operation-theatre-entrance.jpg";
+import galleryHospitalExterior from "@/assets/gallery-hospital-exterior-new.jpg";
+import galleryDoctorCabin from "@/assets/gallery-doctor-cabin.jpg";
 
-const categories = ["All", "Hospital", "Facilities", "Patient Care", "Procedures", "Team"];
+const categories = ["All", "Hospital", "Facilities", "Patient Care", "Operation Theatre", "Consultation"];
 
 const images = [
-  { src: heroImg, label: "Hospital Exterior", cat: "Hospital" },
-  { src: galleryReception, label: "Reception Area", cat: "Facilities" },
-  { src: galleryConsultation, label: "Consultation Room", cat: "Facilities" },
-  { src: galleryOt, label: "Operation Theatre", cat: "Procedures" },
-  { src: galleryPatientCare, label: "Patient Room", cat: "Patient Care" },
-  { src: galleryDiagnostic, label: "Diagnostic Lab", cat: "Facilities" },
+  { src: galleryHospitalExterior, label: "Hospital Exterior", cat: "Hospital" },
+  { src: galleryReceptionWaitingArea, label: "Reception and Waiting Area", cat: "Facilities" },
+  { src: galleryDoctorCabin, label: "Doctor Consultation Cabin", cat: "Consultation" },
+  { src: galleryOperationTheatre, label: "Operation Theatre", cat: "Operation Theatre" },
+  { src: galleryLabourRoomEntry, label: "Labour Room Entrance", cat: "Operation Theatre" },
+  { src: galleryOperationTheatreEntrance, label: "Operation Theatre Entrance", cat: "Operation Theatre" },
+  { src: galleryGeneralWardEntry, label: "General Ward Entrance", cat: "Patient Care" },
+  { src: galleryPatientWard, label: "Patient Ward", cat: "Patient Care" },
+  { src: galleryDeluxeRoom, label: "Deluxe Patient Room", cat: "Patient Care" },
 ];
 
 const Gallery = () => {
@@ -26,7 +33,7 @@ const Gallery = () => {
   return (
     <Layout>
       <section className="relative h-64 md:h-80 overflow-hidden">
-        <img src={heroImg} alt="Gallery" className="w-full h-full object-cover" />
+        <img src={breadcrubImg} alt="Gallery" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-foreground/60 flex items-center justify-center">
           <AnimatedSection className="text-center">
             <h1 className="text-4xl md:text-5xl font-display font-bold text-primary-foreground">Gallery</h1>

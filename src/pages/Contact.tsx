@@ -2,12 +2,12 @@ import Layout from "@/components/layout/Layout";
 import AnimatedSection from "@/components/AnimatedSection";
 import { Button } from "@/components/ui/button";
 import { Phone, Mail, MapPin, Clock, Calendar, MessageCircle, AlertTriangle } from "lucide-react";
-import heroImg from "@/assets/hero-hospital.jpg";
+import breadcrubImg from "@/assets/all-breadcrub.png";
 
 const Contact = () => (
   <Layout>
     <section className="relative h-64 md:h-80 overflow-hidden">
-      <img src={heroImg} alt="Contact" className="w-full h-full object-cover" />
+      <img src={breadcrubImg} alt="Contact" className="w-full h-full object-cover" />
       <div className="absolute inset-0 bg-foreground/60 flex items-center justify-center">
         <AnimatedSection className="text-center">
           <h1 className="text-4xl md:text-5xl font-display font-bold text-primary-foreground">Contact Us</h1>
@@ -51,14 +51,18 @@ const Contact = () => (
           <AnimatedSection>
             <span className="text-secondary font-semibold text-sm uppercase tracking-wider">Get in Touch</span>
             <h2 className="section-title mt-2 mb-6">Book Your Appointment Today</h2>
-            <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); alert("Thank you! We will contact you shortly."); }}>
+            <form className="space-y-4" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="dee5297f-7e81-4481-8fa5-a2e99670bdf1" />
+              <input type="hidden" name="subject" value="Contact Form - Kapare Hospital" />
+              <input type="hidden" name="from_name" value="Kapare Hospital Website" />
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
               <div className="grid sm:grid-cols-2 gap-4">
-                <input type="text" placeholder="Full Name" required maxLength={100} className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                <input type="tel" placeholder="Phone Number" required maxLength={15} className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                <input name="name" type="text" placeholder="Full Name" required maxLength={100} className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                <input name="phone" type="tel" placeholder="Phone Number" required maxLength={15} className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
-                <input type="email" placeholder="Email" maxLength={255} className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                <select className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30">
+                <input name="email" type="email" placeholder="Email" maxLength={255} className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                <select name="department" className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30">
                   <option value="">Select Department</option>
                   <option>Paediatrics</option>
                   <option>Orthopaedics</option>
@@ -68,8 +72,8 @@ const Contact = () => (
                 </select>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
-                <input type="date" className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
-                <textarea placeholder="Your Message (optional)" rows={1} maxLength={1000} className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" />
+                <input name="preferred_date" type="date" className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                <textarea name="message" placeholder="Your Message (optional)" rows={1} maxLength={1000} className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" />
               </div>
               <Button type="submit" size="lg" className="w-full gradient-primary border-0 text-primary-foreground rounded-xl gap-2">
                 <Calendar size={18} /> Request Appointment

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Search } from "lucide-react";
 import { useState } from "react";
 import { blogs } from "@/data/blogs";
-import heroImg from "@/assets/hero-hospital.jpg";
+import breadcrubImg from "@/assets/all-breadcrub.png";
 
 const Blog = () => {
   const [search, setSearch] = useState("");
@@ -13,7 +13,7 @@ const Blog = () => {
   return (
     <Layout>
       <section className="relative h-64 md:h-80 overflow-hidden">
-        <img src={heroImg} alt="Blog" className="w-full h-full object-cover" />
+        <img src={breadcrubImg} alt="Blog" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-foreground/60 flex items-center justify-center">
           <AnimatedSection className="text-center">
             <h1 className="text-4xl md:text-5xl font-display font-bold text-primary-foreground">Health Blog</h1>
